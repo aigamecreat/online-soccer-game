@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ONLINE SOCCER</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="lobby" class="overlay">
+  <div class="panel">
+    <div class="eyebrow">REAL-TIME MULTIPLAYER</div>
+    <h1>ONLINE <span>SOCCER</span></h1>
+    <p>友達とルームコードを共有して、1対1のオンライン対戦！</p>
+    <label>プレイヤー名<input id="playerName" maxlength="14" value="PLAYER"></label>
+    <label>ルームコード<input id="roomCode" maxlength="8" placeholder="例：SOCCER01" value="SOCCER01"></label>
+    <button id="joinBtn">ゲームに参加</button>
+    <div id="lobbyError"></div>
+    <small>同じルームコードを入力した2人が対戦できます。</small>
+  </div>
+</div>
+<div id="hud">
+  <div class="topbar"><div class="brand">ONLINE <b>SOCCER</b></div><div id="roomLabel">ROOM ----</div></div>
+  <div class="score"><span id="leftName">BLUE</span><strong id="score">0 - 0</strong><span id="rightName">RED</span></div>
+  <div id="status">相手の参加を待っています...</div>
+  <div id="notice"></div>
+  <div class="controls"><b>操作</b><span>WASD / 矢印：移動</span><span>Shift：ダッシュ</span><span>Space：シュート</span><span>E：パス</span></div>
+</div>
+<div id="waiting" class="waiting">相手プレイヤーを待っています…</div>
+<div id="crosshair">+</div>
+<script src="/socket.io/socket.io.js"></script>
+<script type="module" src="game.js"></script>
+</body></html>
